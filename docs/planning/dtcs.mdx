@@ -54,9 +54,10 @@ Assign a cartridge to a flight when you want DCS to make it available to those a
 ### From the DTC View
 
 1. Select the cartridge you want to assign.
-2. Under **Assign cartridge**, select one or more flights. Frag Orders only lists flights whose aircraft type matches the cartridge's airframe.
-3. Select **Entire flight** or a specific **Flight member**.
-4. Click **Assign**.
+2. Under **Assign cartridge**, choose **Entire flight** or a specific **Flight member**.
+3. Select one or more **Flights**. Frag Orders only lists flights whose aircraft type matches the cartridge's airframe.
+
+Flight and member selections save immediately. There is no separate **Assign** button. Removing a flight clears this cartridge's assignments for that flight; assignments to other cartridges are preserved.
 
 ![Assigning a Viper cartridge to several matching flights from the DTC view](/img/dtc_assign_1.png)
 
@@ -66,7 +67,7 @@ The selectors show the cartridge's current assignments from the server. When the
 If the selected flights have a mixture of whole-flight and individual-member assignments, the affected flights remain selected but the member selector is blank because no single member choice represents the current state.
 :::
 
-Assigning a cartridge to an individual member changes only that member. Existing assignments for the other members of the flight are preserved, so a four-ship can use four different cartridges if needed.
+Choose a flight member before selecting a flight to assign only that position. Changing the member scope updates which members receive this cartridge. Other cartridges already assigned to the flight are preserved, so a four-ship can use four different cartridges if needed.
 
 ### From the Roster
 
@@ -88,21 +89,21 @@ Changing an assignment does not alter the original mission file. The assignment 
 
 ## Inspecting a Cartridge
 
-The inspector splits a cartridge into tabs, and only shows the tabs that actually contain data. Depending on the airframe you may see:
+The inspector splits a cartridge into tabs according to its airframe and available data. Planning tabs such as **JDAM** also let you fill empty slots. Depending on the airframe you may see:
 
 - **Comms** — radio presets
 - **Waypoints** — nav points, with a mini-map
 - **DEST** — F-16 destination points, with their cockpit slot numbers (81 onward), alongside drawings pending export
 - **Threats** — threat points and their rings, with a mini-map
 - **Geo Lines** — lines and shapes drawn on the moving map, with a mini-map
-- **JDAM** — pre-planned aimpoints (F-14B)
+- **JDAM** — target, station/PP, ingress, impact, and release-point planning for the [F-14B(U)](./f-14bu-dtc)
 - **RWR** — radar-warning receiver programming
 - **Countermeasures** — chaff/flare programs
 - **Raw JSON** — the full cartridge, always available
 
 The parsers are airframe-aware, so an F-16 cartridge (MPD / ELINT) and an F/A-18 cartridge (WYPT / SA / ALR-67) are each broken down using the right fields.
 
-Each mini-map shows only the selected section. The selected cartridge and tab are included in the URL, so you can copy the page link to send another planner to the same view. Switching cartridges keeps the tab selected when the new cartridge has it.
+Each mini-map shows only the selected section. The selected cartridge, tab, and point are included in the URL, so you can copy the page link to send another planner to the same view and selected point. Switching cartridges keeps the tab selected when the new cartridge has it.
 
 Every cartridge can be downloaded as a `.dtc` file using the download button in the view header. For saved Frag Order cartridges, the download includes the drawings and routes assigned for export, using the same build process as mission packaging. Review any yellow export warnings before flying: they identify items left out of the cartridge. If the build fails, the download falls back to the stored cartridge without those planned additions. An untouched mission cartridge downloads its original contents.
 
@@ -184,6 +185,12 @@ A **point** exports as a stand-alone, off-route point: a **DEST** destination on
 #### Routes
 
 A **route** drawn with the Route tool exports into the selected cartridge route partition. The F-16 and F/A-18 offer **R1–R3**; the F-14B(U) offers **R2–R12**, reserving R1 for the Mission Editor route; the Apache uses ten named partitions. See [Planning a Route](#planning-a-route) below.
+
+## F-14B(U) Tomcat
+
+Use the **JDAM** tab to plan targets on stations **3–6**, with **PP1–PP8** on each station. Stored cartridge targets and shared point drawings waiting for export use one editor, with target coordinates, ingress heading/altitude/speed, optional impact parameters, and release-point placement inside the LAR.
+
+See the dedicated [F-14B(U) DTC guide](./f-14bu-dtc) for the full workflow, coordinate formats, shared-drawing behavior, and mission export.
 
 ## AH-64D Apache
 

@@ -1,0 +1,95 @@
+---
+sidebar_position: 5
+sidebar_label: F-14B(U) DTC
+---
+
+# F-14B(U) Tomcat DTC
+
+Plan pre-planned JDAM missions for the **F-14B(U)** (`F-14BU`) from the **DTC** view. Assign targets to a weapon station and PP slot, set ingress and impact parameters, and place a release point before downloading the mission.
+
+You need **Editor** or **Owner** access to edit cartridges. See [Data Transfer Cartridges](./dtcs) for creating, uploading, downloading, and assigning cartridges.
+
+## Open the JDAM Planner
+
+1. Open **DTC** in the publish navigation.
+2. Select an F-14B(U) cartridge, or create one using **+ New cartridge**.
+3. Open **JDAM**. This tab is available even when the cartridge has no targets yet.
+
+![F-14B(U) JDAM editor showing target coordinates, ingress parameters, a release point, and launch acceptability regions on the map](/img/f-14bu-jdam.png)
+
+The JDAM editor shows targets already in the cartridge alongside shared point drawings waiting for export. The **Source** column distinguishes **Cartridge** and **Drawing** targets; both use the same editor.
+
+Fields save when you leave them. Map placement and assignment selections save immediately. There is no separate **Save** or **Assign** button. Check the editor's **Saved** status and any error notifications before downloading.
+
+## Select a Station and PP Slot
+
+The cartridge holds **eight pre-planned missions per station** on physical stations **3, 4, 5, and 6**: **32 slots** in total.
+
+Use **Show station** and **Show PP** to filter the table, then select a row such as **STA 3 / PP2**. Empty slots are selectable, so you can create a new mission directly in its destination slot.
+
+To move a target, use **Assign to station** and **Assign to PP** below the map. Choose an empty destination. An occupied slot is rejected rather than replaced.
+
+## Set the Target
+
+1. Select a PP slot and enter a **Target name**.
+2. Click **Place target on map**, then click its position, or enter **Target coordinates**.
+3. Enter **Target elevation (ft)** for the terrain at the target.
+
+Coordinate inputs default to **DDM**. Use **Format** to display DDM, DMS, MGRS, or decimal degrees. You can paste a coordinate pair in any supported format, including packed DMS, and leave the field to apply it. Invalid text is marked with an error and does not move the point.
+
+:::note Target elevation
+Map placement keeps the elevation you entered; it does not sample terrain height. Check the target's terrain elevation when creating or moving it.
+:::
+
+**Remove target** clears the selected mission and its release geometry. For a drawing pending export, it removes that drawing's JDAM export destination for this cartridge while keeping the drawing itself.
+
+## Plan the Ingress
+
+Under **Ingress**, set the conditions you plan to have at release:
+
+| Field | Meaning |
+| --- | --- |
+| **Attack heading (°)** | Planned aircraft heading toward the target. |
+| **Drop altitude (ft)** | Planned aircraft altitude at release. |
+| **Drop ground speed (kts)** | Planned aircraft ground speed at release. |
+| **Use impact heading** | Enable and enter an optional terminal heading. |
+| **Use impact angle** | Enable and enter an optional terminal impact angle. |
+
+Changing attack heading, drop altitude, or speed updates the **Launch Acceptability Region (LAR)** shown on the map. Target markers are triangles; release points are circles.
+
+:::note LAR and impact parameters
+The pre-planned LAR follows the DCS Tomcat planner's calculation. It does **not** account for the optional impact heading or impact angle.
+:::
+
+## Place the Release Point
+
+Click **Place release point on map**, then click the planned release position. You can also enter **Release coordinates** using the same coordinate formats as the target.
+
+Release points stay inside the LAR. A position outside it is moved to the nearest boundary. Changing attack heading rotates the release point around the target; changing altitude or speed can move it to stay inside the updated region.
+
+## Use a Shared Drawing as a JDAM Target
+
+1. Create a **point** drawing or tactical icon on the planning map and set it to **Shared**.
+2. Open its **Export Targets** and select **JDAM Target** under the F-14B(U) cartridge.
+3. Open that cartridge's **JDAM** tab and select the drawing's row.
+4. Edit its station/PP assignment, target, ingress, or release settings as needed.
+
+Pending drawings fill available PP slots in station order without overwriting cartridge targets. Drawings beyond the 32-slot capacity are left out and reported in the view or export warnings.
+
+The first saved edit puts the drawing-backed target into the cartridge and removes only that cartridge's JDAM export tag from the drawing. This prevents it being added again during packaging. The original map drawing and its other export targets remain.
+
+After that first edit, make further JDAM changes in the **JDAM** tab. Moving or renaming the original drawing no longer updates the saved JDAM target.
+
+## Assign the Cartridge to a Flight
+
+Under **Assign cartridge**, choose **Entire flight** or a specific **Flight member**, then select the matching flights. Flight and member selections save immediately. You can choose the member before selecting a flight to assign only that position.
+
+Removing a flight clears this cartridge's assignments for that flight. Assignments to other cartridges are preserved. See [Assigning a Cartridge to Aircraft](./dtcs#assigning-a-cartridge-to-aircraft) for the roster workflow and packaging behavior.
+
+## Share a Point or Download the Mission
+
+Select a point in the table or mini-map, then copy the browser address. The link retains the cartridge, tab, and selected point, including the JDAM station/PP and release-point selection. Opening it restores the selected mission and map highlight. Browser **Back** and **Forward** revisit point selections.
+
+Download the cartridge as a `.dtc`, or download the packaged `.miz` from the publish. The packaged mission includes the saved cartridge under `DTC/`, with target coordinates and elevation, station/PP assignments, ingress settings, optional impact parameters, release coordinates, and the calculated LAR data. Aircraft assignments are applied to the packaged mission too.
+
+Review export warnings before flying. Packaging writes a downloaded copy; the original uploaded mission is unchanged.
